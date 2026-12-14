@@ -4,7 +4,9 @@ import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import Jobs, { useJobsPage } from "./pages/Jobs";
 import Essays, { useEssaysPage } from "./pages/Essays";
-import type { Job, AnswerLibraryItem, CompanyEssay } from "./types";
+import DataManagement from "./pages/DataManagement";
+import { saveRestoredData } from "./utils/backup";
+import type { Job, AnswerLibraryItem, CompanyEssay, BackupData } from "./types";
 
 function App() {
   // 여러 페이지에서 사용하는 데이터는 App에서 관리하고 자동 저장
@@ -74,6 +76,38 @@ function App() {
     essaysPage.clearSelection(id);
   }
 
+  // 복원 성공 후 화면 상태를 초기화해 이전 데이터의 수정 폼이 남지 않게 함
+  function handleRestoreData(backup: BackupData) {
+    // 저장 실패 시 예외가 발생하므로 기존 React 상태를 변경하지 않음
+    saveRestoredData(backup, localStorage);
+
+    setJobs(backup.jobs);
+    setAnswerLibrary(backup.answerLibrary);
+    setCompanyEssays(backup.companyEssays);
+
+    jobsPage.viewAllFromDashboard();
+    jobsPage.setSortOrder("deadline");
+    jobsPage.setIsFormOpen(false);
+    jobsPage.setEditingJobId(null);
+    jobsPage.setNewJob({
+      company: "",
+      position: "",
+      url: "",
+      deadline: "",
+      deadlineType: "날짜 지정",
+      status: "관심",
+    });
+    jobsPage.setEditingScheduleId(null);
+    jobsPage.setScheduleDate("");
+    jobsPage.setScheduleType("서류 발표");
+
+    essaysPage.resetAnswerForm();
+    essaysPage.resetQuestionForm();
+    essaysPage.setSelectedAnswerId(null);
+    essaysPage.setAnswerSearchTerm("");
+    essaysPage.clearSelection(essaysPage.selectedEssayJobId);
+  }
+
   return (
     <div className="app-layout">
       <Sidebar currentPage={currentPage} onPageChange={handlePageChange} />
@@ -102,6 +136,14 @@ function App() {
             answerLibrary={answerLibrary}
             companyEssays={companyEssays}
             page={essaysPage}
+          />
+        )}
+        {currentPage === "data-management" && (
+          <DataManagement
+            jobs={jobs}
+            answerLibrary={answerLibrary}
+            companyEssays={companyEssays}
+            onRestore={handleRestoreData}
           />
         )}
       </main>

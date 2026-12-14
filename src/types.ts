@@ -62,3 +62,12 @@ export interface CompanyEssay {
   questions: EssayQuestion[];
   createdAt: string;
 }
+
+// 백업 파일에 포함되는 공통 데이터 및 버전 정보
+export interface BackupData {
+  version: 1;
+  exportedAt: string;
+  jobs: Job[];
+  answerLibrary: AnswerLibraryItem[];
+  companyEssays: CompanyEssay[];
+}

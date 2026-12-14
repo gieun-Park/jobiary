@@ -1,7 +1,6 @@
-
 interface SidebarProps {
   currentPage: string;
-  onPageChange: (page: "dashboard" | "jobs" | "essays") => void;
+  onPageChange: (page: "dashboard" | "jobs" | "essays" | "data-management") => void;
 }
 
 // 사이드바 및 페이지 이동 메뉴
@@ -33,6 +32,12 @@ export default function Sidebar({
           onClick={() => onPageChange("essays")}
         >
           자기소개서 관리
+        </button>
+        <button
+          className={`nav-item data-management-nav ${currentPage === "data-management" ? "active" : ""}`}
+          onClick={() => onPageChange("data-management")}
+        >
+          데이터 관리
         </button>
       </nav>
     </aside>
