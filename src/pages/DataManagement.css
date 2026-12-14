@@ -1,0 +1,157 @@
+/* 기존 스타일을 유지하며 데이터 관리 메뉴 및 전용 화면에만 적용 */
+.navigation .data-management-nav {
+  margin-top: 20px;
+}
+
+.data-management input[type="file"] {
+  display: none;
+}
+
+.data-management-body {
+  display: grid;
+  gap: 28px;
+  max-width: 960px;
+  padding-top: 28px;
+}
+
+.data-management-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.data-management-section > h2,
+.data-preview > h3 {
+  margin: 0;
+  color: #343a40;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.data-management-section p {
+  margin: 0;
+  line-height: 1.65;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.data-management-section .data-management-note {
+  font-size: 13px;
+}
+
+.data-management-section .data-management-warning {
+  padding: 11px 14px;
+  border-left: 3px solid #b0864f;
+  background: #faf6ef;
+  color: #73552e;
+  width: 100%;
+  font-size: 13px;
+  border-radius: 4px;
+}
+
+.data-counts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin: 0;
+  padding: 12px 0;
+}
+
+.data-count-item {
+  display: grid;
+  gap: 8px;
+}
+
+.data-count-item dt {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.data-count-item dd {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  color: #343a40;
+}
+
+.data-management-button {
+  min-height: 40px;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.data-management .primary-button {
+  border: 1px solid #343a40;
+  background: #343a40;
+  color: #fff;
+}
+
+.data-management-secondary {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #343a40;
+}
+
+.data-management-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.data-management-button:focus-visible {
+  outline: 2px solid #6b7280;
+  outline-offset: 3px;
+}
+
+.data-preview {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  background-color: #fff;
+  border-radius: 6px;
+}
+
+.data-management-section .data-file-name {
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: #343a40;
+}
+
+.data-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.data-management-section .data-feedback {
+  font-size: 13px;
+}
+
+.data-management-section .data-feedback.success {
+  color: #28734d;
+}
+
+.data-management-section .data-feedback.error {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .data-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .data-preview {
+    padding: 14px;
+  }
+}
