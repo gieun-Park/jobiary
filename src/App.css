@@ -1,4 +1,3 @@
-
 /* 전체 레이아웃 */
 .app-layout {
   display: flex;
@@ -62,6 +61,8 @@
   flex: 1;
   min-width: 0;
   padding: 48px 56px;
+  /* 사이드바를 제외한 실제 콘텐츠 너비로 내부 레이아웃 전환 */
+  container: jobiary-content / inline-size;
 }
 
 /* 페이지 제목 */
@@ -98,18 +99,6 @@
 .dashboard-content p {
   color: #6b7280;
   font-size: 14px;
-}
-
-/* 작은 화면 대응 */
-@media (max-width: 768px) {
-  .sidebar {
-    width: 180px;
-    padding: 28px 16px;
-  }
-
-  .main-content {
-    padding: 32px 24px;
-  }
 }
 
 /* 지원 현황 숫자 영역 */
@@ -177,14 +166,6 @@
   color: #343a40;
 }
 
-/* 태블릿 화면 대응 */
-@media (max-width: 900px) {
-  .summary-grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 28px;
-  }
-}
-
 /* ==============================
    공통 버튼 스타일
 ============================== */
@@ -227,6 +208,8 @@ input,
 select,
 textarea {
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   padding: 11px 13px;
   border: 1px solid #d1d5db;
   border-radius: 5px;
@@ -270,6 +253,7 @@ textarea::placeholder {
 }
 
 .essay-tabs button {
+  white-space: nowrap;
   padding: 12px 2px;
   border: none;
   border-radius: 0;
@@ -342,24 +326,6 @@ textarea::placeholder {
 }
 
 /* ==============================
-   반응형 공통 설정
-============================== */
-
-@media (max-width: 768px) {
-  .essays-content {
-    padding-top: 20px;
-  }
-
-  .essay-tabs {
-    gap: 16px;
-  }
-
-  .answer-form {
-    padding: 18px;
-  }
-}
-
-/* ==============================
    채용공고 검색 및 필터
 ============================== */
 
@@ -401,6 +367,7 @@ textarea::placeholder {
 /* 회사명 및 직무명 */
 .job-info {
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .job-info strong {
@@ -444,37 +411,6 @@ textarea::placeholder {
 .job-item > button {
   padding: 8px 12px;
   white-space: nowrap;
-}
-
-/* ==============================
-   작은 화면 대응
-============================== */
-
-@media (max-width: 1000px) {
-  .job-item {
-    grid-template-columns: minmax(150px, 1fr) 80px 130px auto auto;
-    column-gap: 12px;
-    padding: 18px;
-  }
-}
-
-@media (max-width: 700px) {
-  .job-item {
-    grid-template-columns: 1fr auto;
-    row-gap: 14px;
-  }
-
-  .job-info {
-    grid-column: 1 / -1;
-  }
-
-  .job-deadline {
-    text-align: left;
-  }
-
-  .job-status {
-    grid-column: 1 / -1;
-  }
 }
 
 /* ==============================
@@ -562,22 +498,6 @@ textarea::placeholder {
   color: #b91c1c;
 }
 
-/* 작은 화면 대응 */
-@media (max-width: 900px) {
-  .jobs-controls {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .jobs-search {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 600px) {
-  .jobs-controls {
-    grid-template-columns: 1fr;
-  }
-}
 /* 드롭다운 화살표 및 내부 여백 */
 select {
   appearance: none;
@@ -672,6 +592,7 @@ select {
 .form-actions {
   grid-column: 1 / -1;
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   gap: 10px;
   padding-top: 20px;
@@ -680,6 +601,8 @@ select {
 
 .form-actions button {
   min-width: 80px;
+  flex-shrink: 0;
+  white-space: nowrap;
   padding: 10px 20px;
 }
 
@@ -703,20 +626,6 @@ button:focus-visible {
   outline: 2px solid #6b7280;
   outline-offset: 3px;
 }
-
-/* 작은 화면에서는 세로 배치 */
-@media (max-width: 768px) {
-  .job-form {
-    grid-template-columns: 1fr;
-    padding: 20px;
-    gap: 20px;
-  }
-
-  .job-form .form-field {
-    grid-column: 1 / -1;
-  }
-}
-
 
 /* ==============================
    채용공고 상세 화면
@@ -758,6 +667,7 @@ button:focus-visible {
 /* 회사명과 직무명 */
 .job-detail-header {
   margin-bottom: 24px;
+  overflow-wrap: anywhere;
 }
 
 .job-detail-header h2 {
@@ -784,6 +694,8 @@ button:focus-visible {
 }
 
 .job-meta > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -819,6 +731,24 @@ button:focus-visible {
   width: 180px;
   height: 44px;
   margin: 0;
+}
+
+/* 등록 폼의 지원 상태는 일반 입력 항목과 동일한 너비와 간격 사용 */
+.job-form > .detail-status {
+  grid-column: span 3;
+  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 0;
+}
+
+.job-form > .detail-status label {
+  color: #4b5563;
+}
+
+.job-form > .detail-status select {
+  width: 100%;
 }
 
 /* ==============================
@@ -982,51 +912,6 @@ button:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-
-/* ==============================
-   상세 화면 반응형
-============================== */
-
-@media (max-width: 1100px) {
-  .job-detail-workspace {
-    gap: 24px;
-  }
-
-  .job-memo {
-    padding-left: 24px;
-  }
-}
-
-@media (max-width: 1000px) {
-  .job-detail-workspace {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "schedules"
-      "memo";
-  }
-
-  .job-memo {
-    padding-left: 0;
-    padding-top: 24px;
-    border-left: none;
-    border-top: 1px solid #e5e7eb;
-  }
-
-  .job-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .schedule-list {
-    max-height: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .schedule-form {
-    grid-template-columns: 1fr;
-  }
-}
-
 
 /* ==============================
    자기소개서 관리 공통
@@ -1244,11 +1129,13 @@ button:focus-visible {
 
 .answer-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   margin-left: auto;
 }
 
 .answer-actions button {
+  white-space: nowrap;
   border-color: transparent;
   background-color: transparent;
   color: #6b7280;
@@ -1268,35 +1155,6 @@ button:focus-visible {
   color: #9ca3af;
   text-align: center;
   padding: 24px 0;
-}
-
-/* ==============================
-   작은 화면 대응
-============================== */
-
-@media (max-width: 1000px) {
-  .answer-workspace {
-    grid-template-columns: 1fr;
-  }
-
-  .answer-list {
-    max-height: 240px;
-  }
-}
-
-@media (max-width: 768px) {
-  .answer-form {
-    grid-template-columns: 1fr;
-    padding: 16px;
-  }
-
-  .answer-form .form-field {
-    grid-column: 1 / -1;
-  }
-
-  .essay-toolbar {
-    flex-wrap: wrap;
-  }
 }
 
 /* ==============================
@@ -1332,6 +1190,11 @@ button:focus-visible {
   gap: 16px;
   padding-bottom: 24px;
   border-bottom: 1px solid #e5e7eb;
+}
+
+.company-detail-header > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .company-detail-header h3 {
@@ -1435,22 +1298,6 @@ button:focus-visible {
   border-top: none;
 }
 
-/* 작은 화면 대응 */
-@media (max-width: 768px) {
-  .company-create-form {
-    grid-template-columns: 1fr;
-  }
-
-  .library-import {
-    grid-template-columns: 1fr;
-  }
-
-  .question-list {
-    max-height: none;
-  }
-}
-
-
 /* ==============================
    대시보드
 ============================== */
@@ -1485,6 +1332,7 @@ button:focus-visible {
 }
 
 .dashboard-content .summary-item p {
+  word-break: keep-all;
   margin: 0 0 16px;
   font-size: 14px;
   color: #6b7280;
@@ -1570,6 +1418,7 @@ button:focus-visible {
 }
 
 .dashboard-job-info strong {
+  overflow-wrap: anywhere;
   font-size: 14px;
   font-weight: 600;
 }
@@ -1657,22 +1506,241 @@ button:focus-visible {
   color: #9ca3af;
 }
 
-/* 반응형 레이아웃 */
-@media (max-width: 1100px) {
+/* 입력 요소가 작은 그리드나 플렉스 영역을 밀어내지 않도록 제한 */
+input[type="date"] {
+  min-width: 0;
+  max-width: 100%;
+}
+
+input[type="date"]::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+
+.jobs-toolbar,
+.essay-toolbar,
+.dashboard-panel-header {
+  flex-wrap: wrap;
+}
+
+.jobs-toolbar h2,
+.essay-toolbar h2,
+.dashboard-panel-header h2,
+.page-header h1 {
+  word-break: keep-all;
+}
+
+.jobs-toolbar > button,
+.essay-toolbar > button,
+.company-detail-header > button {
+  flex-shrink: 0;
+}
+
+.answer-workspace > *,
+.jobs-controls > *,
+.job-form > *,
+.answer-form > *,
+.library-import > *,
+.company-create-form > * {
+  min-width: 0;
+}
+
+.answer-list-item > * {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* ==============================
+   반응형 레이아웃: 화면 외곽
+============================== */
+
+/* 태블릿 가로·세로 및 작은 데스크톱: 사이드바와 본문 여백 축소 */
+@media (max-width: 1199px) {
+  .sidebar {
+    width: 180px;
+    padding: 28px 16px;
+  }
+
+  .main-content {
+    padding: 32px 24px;
+  }
+
+  .logo {
+    margin-bottom: 40px;
+  }
+}
+
+/* 모바일 및 높이가 낮은 모바일 가로 화면: 상단 내비게이션 */
+@media (max-width: 767px), (max-width: 959px) and (max-height: 480px) {
+  .app-layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    padding: 18px 16px 12px;
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .logo {
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .navigation {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-item {
+    min-height: 44px;
+    padding: 8px 6px;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 13px;
+  }
+
+  .sidebar .navigation .data-management-nav {
+    margin-top: 0;
+  }
+
+  .main-content {
+    width: 100%;
+    padding: 24px 16px 32px;
+  }
+
+  .page-header {
+    padding-bottom: 20px;
+  }
+
+  .page-header h1,
+  .job-detail-header h2 {
+    font-size: 26px;
+  }
+
+  .page-header p {
+    line-height: 1.6;
+  }
+
+  /* 좁은 화면에서 목록과 본문을 문서 흐름대로 읽을 수 있도록 설정 */
+  .answer-body,
+  .question-list,
+  .schedule-list {
+    max-height: none;
+  }
+
+  .answer-detail {
+    min-height: 0;
+  }
+
+  .answer-body {
+    min-height: 120px;
+  }
+}
+
+/* 작은 휴대폰은 메뉴 텍스트와 터치 영역을 확보하기 위해 2열 배치 */
+@media (max-width: 479px) {
+  .navigation {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+   반응형 레이아웃: 실제 콘텐츠 너비
+============================== */
+
+/* 가로 공간이 줄어들면 상세 화면을 한 열로 배치 */
+@container jobiary-content (max-width: 850px) {
+  .job-detail-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "schedules" "memo";
+    gap: 24px;
+  }
+
+  .job-memo {
+    padding: 24px 0 0;
+    border-left: none;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .schedule-list {
+    max-height: none;
+  }
+
   .dashboard-schedule-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container jobiary-content (max-width: 760px) {
+  .answer-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer-list {
+    max-height: 240px;
+  }
+
+  .answer-detail {
+    min-height: 0;
+  }
+
+  .answer-body,
+  .question-list {
+    max-height: none;
+  }
+
+  .job-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .job-item {
+    grid-template-columns: minmax(0, 1fr) 80px 130px auto auto;
+    column-gap: 12px;
+    padding: 18px;
+  }
+}
+
+/* 태블릿 세로 및 모바일: 목록 항목을 읽기 쉬운 여러 줄로 변경 */
+@container jobiary-content (max-width: 650px) {
+  .job-item {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .job-info,
+  .job-deadline,
+  .job-status {
+    grid-column: 1 / -1;
+  }
+
+  .job-deadline {
+    text-align: left;
+  }
+
+  .job-item > button {
+    border-color: #e5e7eb;
+  }
+
+  .jobs-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .jobs-search {
+    grid-column: 1 / -1;
   }
 
   .dashboard-content .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 768px) {
-  .dashboard-panel {
-    padding: 16px;
-  }
-
+  .dashboard-panel,
   .dashboard-content .summary-item {
     padding: 16px;
   }
@@ -1680,18 +1748,130 @@ button:focus-visible {
   .dashboard-content .summary-item strong {
     font-size: 26px;
   }
+}
+
+/* 좁은 본문: 등록·수정 폼을 한 열로 배치하고 버튼은 필요 시 줄바꿈 */
+@container jobiary-content (max-width: 520px) {
+  .job-form,
+  .answer-form {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .job-form .form-field,
+  .job-form > .detail-status,
+  .answer-form .form-field {
+    grid-column: 1 / -1;
+  }
+
+  .answer-form > div {
+    margin-bottom: 0;
+  }
+
+  .essay-toolbar {
+    gap: 12px;
+  }
+
+  .essay-tabs {
+    gap: 16px;
+  }
+
+  .company-create-form,
+  .library-import,
+  .schedule-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .answer-detail {
+    padding: 18px;
+  }
 
   .dashboard-registered-date {
     display: none;
   }
+
+  .dashboard-content .dashboard-row {
+    gap: 10px;
+  }
 }
 
+@container jobiary-content (max-width: 400px) {
+  .jobs-controls {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-/* ==============================
-   자기소개서 독립 스크롤
-============================== */
+  .jobs-toolbar {
+    gap: 12px;
+  }
 
-@media (min-width: 1001px) and (min-height: 650px) {
+  .jobs-toolbar h2,
+  .essay-toolbar h2 {
+    font-size: 20px;
+  }
+
+  .jobs-toolbar > button {
+    padding: 10px 12px;
+  }
+
+  .job-form,
+  .answer-form,
+  .answer-detail {
+    padding: 16px;
+  }
+
+  .job-meta {
+    gap: 16px;
+  }
+
+  .detail-status {
+    gap: 12px;
+  }
+
+  .detail-status select {
+    flex: 1;
+    width: 100%;
+  }
+
+  .form-actions {
+    gap: 8px;
+  }
+
+  .form-actions button {
+    padding: 10px 14px;
+  }
+
+  .answer-actions {
+    gap: 4px;
+  }
+
+  .answer-actions button {
+    padding: 8px 10px;
+  }
+
+  .dashboard-content .summary-grid {
+    gap: 12px;
+  }
+
+  .dashboard-content .summary-item {
+    padding: 14px;
+  }
+
+  .dashboard-status {
+    min-width: 0;
+  }
+
+  .dashboard-date {
+    min-width: 40px;
+  }
+
+  .schedule-item {
+    padding: 12px;
+  }
+}
+
+/* 폭과 높이가 충분할 때만 기존 자기소개서 독립 스크롤 유지 */
+@media (min-width: 1200px) and (min-height: 800px) {
 
   /* 조회 상태에서만 메인 영역을 화면 높이에 맞춤 */
   .main-content:has(.essays-content)
