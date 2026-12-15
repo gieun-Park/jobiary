@@ -88,10 +88,7 @@ export function useJobsPage(
     }
 
     // 날짜 지정 공고의 마감일 검증
-    if (
-      newJob.deadlineType === "날짜 지정" &&
-      !newJob.deadline
-    ) {
+    if (newJob.deadlineType === "날짜 지정" && !newJob.deadline) {
       alert("마감일을 입력해 주세요.");
       return;
     }
@@ -289,10 +286,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
               <div>
                 <span>남은 기간</span>
                 <strong>
-                  {getDDay(
-                    selectedJob.deadline,
-                    selectedJob.deadlineType,
-                  )}
+                  {getDDay(selectedJob.deadline, selectedJob.deadlineType)}
                 </strong>
               </div>
 
@@ -362,9 +356,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
                   <select
                     value={scheduleType}
                     onChange={(e) =>
-                      setScheduleType(
-                        e.target.value as JobSchedule["type"],
-                      )
+                      setScheduleType(e.target.value as JobSchedule["type"])
                     }
                   >
                     <option value="서류 발표">서류 발표</option>
@@ -393,15 +385,14 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
                             job.id === selectedJob.id
                               ? {
                                   ...job,
-                                  schedules: job.schedules.map(
-                                    (schedule) =>
-                                      schedule.id === editingScheduleId
-                                        ? {
-                                            ...schedule,
-                                            type: scheduleType,
-                                            date: scheduleDate,
-                                          }
-                                        : schedule,
+                                  schedules: job.schedules.map((schedule) =>
+                                    schedule.id === editingScheduleId
+                                      ? {
+                                          ...schedule,
+                                          type: scheduleType,
+                                          date: scheduleDate,
+                                        }
+                                      : schedule,
                                   ),
                                 }
                               : job,
@@ -423,10 +414,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
                             job.id === selectedJob.id
                               ? {
                                   ...job,
-                                  schedules: [
-                                    ...job.schedules,
-                                    newSchedule,
-                                  ],
+                                  schedules: [...job.schedules, newSchedule],
                                 }
                               : job,
                           ),
@@ -482,6 +470,13 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
                                   : job,
                               ),
                             );
+
+                            // 수정 중인 일정을 삭제하면 수정 상태 및 입력값 초기화
+                            if (editingScheduleId === schedule.id) {
+                              setEditingScheduleId(null);
+                              setScheduleDate("");
+                              setScheduleType("서류 발표");
+                            }
                           }}
                         >
                           삭제
@@ -507,9 +502,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
           {/* 채용공고 목록 화면 */}
           <div className="jobs-toolbar">
             <h2>채용공고 목록</h2>
-            <button onClick={() => setIsFormOpen(true)}>
-              + 공고 등록
-            </button>
+            <button onClick={() => setIsFormOpen(true)}>+ 공고 등록</button>
           </div>
 
           {/* 검색, 필터, 정렬 영역 */}
@@ -560,9 +553,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
           {isFormOpen && (
             <div className="job-form">
               <div className="job-form-header">
-                <h3>
-                  {editingJobId ? "채용공고 수정" : "새 채용공고 등록"}
-                </h3>
+                <h3>{editingJobId ? "채용공고 수정" : "새 채용공고 등록"}</h3>
                 <p>관리할 채용공고의 정보를 입력하세요.</p>
               </div>
 
@@ -737,9 +728,7 @@ export default function Jobs({ jobs, setJobs, page, onDeleteJob }: JobsProps) {
                   {/* 공고 수정 및 삭제 */}
                   <button onClick={() => handleEditJob(job)}>수정</button>
 
-                  <button onClick={() => onDeleteJob(job.id)}>
-                    삭제
-                  </button>
+                  <button onClick={() => onDeleteJob(job.id)}>삭제</button>
                 </div>
               ))
             )}
